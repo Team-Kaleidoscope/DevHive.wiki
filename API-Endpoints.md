@@ -1,8 +1,8 @@
 Contents:
-- [/api/User](https://github.com/Team-Kaleidoscope/DevHive/wiki/_new#apiuser)
-  - [/Login](https://github.com/Team-Kaleidoscope/DevHive/wiki/_new#login)
-  - [/Register](https://github.com/Team-Kaleidoscope/DevHive/wiki/_new#register)
-  - [/GetUser](https://github.com/Team-Kaleidoscope/DevHive/wiki/_new#getuser)
+- [/api/User](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints#apiuser)
+  - [/Login](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints#login)
+  - [/Register](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints#register)
+  - [/GetUser](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints#getuser)
 
 ***
 
