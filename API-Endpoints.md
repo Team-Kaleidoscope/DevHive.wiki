@@ -3,6 +3,10 @@ Contents:
   - [/Login](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints#login)
   - [/Register](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints#register)
   - [/GetUser](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints#getuser)
+  - [/ProfilePicture](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#profilepicture)
+  - [Get User By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#get-user-by-id)
+  - [Update User By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#update-user-by-id)
+  - [Delete User By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#delete-user-by-id)
 
 ***
 
@@ -106,3 +110,157 @@ Sample response:
   "lastName": "Test"
 }
 ```
+
+## /ProfilePicture
+
+|||
+|---|---|
+|Description|Update the profile picture of the given User|
+|Type|PUT|
+|URL structure|`http://localhost:5000/api/User/ProfilePicture?UserId=27e203bd-5312-4831-9334-cd3c20e5d672`|
+|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Body|Multipart Form|
+|Returns|JSON; The link to the uploaded profile picture|
+|||
+
+Sample body:
+|Name|Value|
+|---|---|
+|Picture|`new-profile-picture.png` (this is the actual file)|
+
+Sample response:
+```json
+{
+  "profilePictureURL": "https://avatars.githubusercontent.com/u/75525529?s=60&v=4"
+}
+```
+
+## Get User By Id
+
+|||
+|---|---|
+|Description|Get a user via his Id|
+|Type|GET|
+|URL structure|`http://localhost:5000/api/User?Id=27e203bd-5312-4831-9334-cd3c20e5d672`|
+|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Body|None|
+|Returns|JSON; The object of the user|
+|||
+
+Sample response:
+```json
+{
+  "profilePictureURL": "https://avatars.githubusercontent.com/u/75525529?s=60&v=4",
+  "roles": [
+    {
+      "name": "User"
+    }
+  ],
+  "friends": [
+  ],
+  "languages": [
+    {
+      "id": "cf40034d-75d7-4792-821d-c16220a5b928"
+    }
+  ],
+  "technologies": [
+    {
+      "id": "907421d9-1b60-411b-b780-85e65a004b56"
+    }
+  ],
+  "posts": [
+    {
+      "id": "850d0655-72cb-4477-b69b-35e8645db266"
+    }
+  ],
+  "userName": "test",
+  "email": "test@bg.com",
+  "firstName": "Test",
+  "lastName": "Test"
+}
+```
+
+## Update User By Id
+
+|||
+|---|---|
+|Description|Modify the values in an existing user (account)|
+|Type|PUT|
+|URL structure|`http://localhost:5000/api/User?Id=27e203bd-5312-4831-9334-cd3c20e5d672`|
+|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Body|JSON|
+|Returns|JSON; The updated user object|
+|||
+
+Sample body:
+```json
+{
+  "userName": "string",
+  "email": "user@example.com",
+  "firstName": "string",
+  "lastName": "string",
+  "password": "string",
+  "friends": [
+    {
+      "userName": "string"
+    }
+  ],
+  "roles": [
+    {
+      "name": "string"
+    }
+  ],
+  "languages": [
+    {
+      "name": "string"
+    }
+  ],
+  "technologies": [
+    {
+      "name": "string"
+    }
+  ]
+}
+```
+Sample response:
+```json
+{
+  "profilePictureURL": "https://avatars.githubusercontent.com/u/75525529?s=60&v=4",
+  "roles": [
+    {
+      "name": "User"
+    }
+  ],
+  "friends": [],
+  "languages": [
+    {
+      "id": "33397a3b-46eb-424f-8e19-d88dbf3e953b"
+    },
+    {
+      "id": "cea85a74-4820-42ff-b64f-61d7e9bfc696"
+    }
+  ],
+  "technologies": [
+    {
+      "id": "907421d9-1b60-411b-b780-85e65a004b56"
+    }
+  ],
+  "posts": [],
+  "userName": "test",
+  "email": "test1@bg.com",
+  "firstName": "Tester",
+  "lastName": "Tester"
+}
+```
+
+## Delete User By Id
+
+|||
+|---|---|
+|Description|Delete an existing user from the database `WARNING: THIS IS IRREVERSIBLE`|
+|Type|DELETE|
+|URL structure|`http://localhost:5000/api/User?Id=27e203bd-5312-4831-9334-cd3c20e5d672`|
+|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Body|None|
+|Returns|Nothing|
+|||
