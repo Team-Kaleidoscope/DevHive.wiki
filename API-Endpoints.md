@@ -30,7 +30,13 @@ Contents:
   - [Create Language](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#create-language)
   - [Get Language By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#get-language-by-id)
   - [Update Language By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#update-language-by-id)
-  - [Delete ComLanguagement By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#delete-language-by-id)
+  - [Delete Language By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#delete-language-by-id)
+- [/api/Technology](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#apitechnology)
+  - [/GetTechnologies](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#gettechnologies)
+  - [Create Technology](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#create-technology)
+  - [Get Technology By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#get-technology-by-id)
+  - [Update Technology By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#update-technology-by-id)
+  - [Delete Technology By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#delete-technology-by-id)
 
 ***
 
@@ -745,7 +751,113 @@ Sample body:
 |---|---|
 |Description|Remove an existing Language from the DataBase|
 |Type|DELETE|
-|URL structure|`http://localhost:5000/api/language?Id=086d1a23-c977-4cdc-9bdf-dc81992b3a12`|
+|URL structure|`http://localhost:5000/api/Language?Id=086d1a23-c977-4cdc-9bdf-dc81992b3a12`|
+|Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Body|None|
+|Returns|None|
+|||
+
+***
+
+# /api/Technology
+
+## /GetTechnologies
+
+|||
+|---|---|
+|Description|Get all available Technologies from the DataBase|
+|Type|GET|
+|URL structure|`http://localhost:5000/api/Language/GetTechnologies`|
+|Authentication|JWT, [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Body|None|
+|Returns|JSON; The result Technology array object|
+|||
+
+Sample response:
+```json
+[
+  {
+    "id": "5286821a-1407-4daf-ac3e-49153c2d3f66",
+    "name": "ASP.NET"
+  },
+  {
+    "id": "cea85a74-4820-42ff-b64f-61d7e9bfc696",
+    "name": "Angular"
+  }
+]
+```
+
+## Create Technology
+
+|||
+|---|---|
+|Description|Add a new Technology in the DataBase|
+|Type|POST|
+|URL structure|`http://localhost:5000/api/Technology`|
+|Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Body|JSON|
+|Returns|JSON; The result Technology object, only with the Technology Id|
+|||
+
+Sample body:
+```json
+{
+  "name": "Angular"
+}
+```
+Sample response:
+```json
+{
+  "id": "1cc9773f-8d9a-4bfd-83ca-2099dc787a39"
+}
+```
+
+## Get Technology By Id
+
+|||
+|---|---|
+|Description|Get an existing Technology from the DataBase|
+|Type|GET|
+|URL structure|`http://localhost:5000/api/Technology?Id=1cc9773f-8d9a-4bfd-83ca-2099dc787a39`|
+|Authentication|None|
+|Body|None|
+|Returns|JSON; The result Technology object|
+|||
+
+Sample response:
+```json
+{
+  "id": "1cc9773f-8d9a-4bfd-83ca-2099dc787a39",
+  "name": "Angular"
+}
+```
+
+## Update Technology By Id
+
+|||
+|---|---|
+|Description|Update the values of an existing Technology|
+|Type|PUT|
+|URL structure|`http://localhost:5000/api/Technology?Id=27e203bd-5312-4831-9334-cd3c20e5d672`|
+|Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Body|JSON|
+|Returns|None|
+|||
+
+Sample body:
+```json
+{
+  "name": "string"
+}
+```
+
+## Delete Technology By Id
+
+|||
+|---|---|
+|Description|Remove an existing Technology from the DataBase|
+|Type|DELETE|
+|URL structure|`http://localhost:5000/api/Technology?Id=086d1a23-c977-4cdc-9bdf-dc81992b3a12`|
 |Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|None|
 |Returns|None|
