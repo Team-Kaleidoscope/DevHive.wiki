@@ -15,6 +15,11 @@ Contents:
 - [/api/Feed](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#apifeed)
   - [/GetPosts](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#getposts)
   - [/GetUserPosts](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#getuserposts)
+- [/api/Post](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#apipost)
+  - [Create Post](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#create-post)
+  - [Get Post By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#get-post-by-id)
+  - [Update Post By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#update-post-by-id)
+  - [Delete Post By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#delete-post-by-id)
 
 ***
 
@@ -431,3 +436,102 @@ Sample response:
   ]
 }
 ```
+
+***
+
+# /api/Post
+
+## Create Post
+
+|||
+|---|---|
+|Description|Add a new Post to the DataBase|
+|Type|POST|
+|URL structure|`http://localhost:5000/api/Post?UserId=27e203bd-5312-4831-9334-cd3c20e5d672`|
+|Authentication|JWT, [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Body|Multipart Form|
+|Returns|JSON; The result Post object, only with the Post Id|
+|||
+
+Sample body:
+|Name|Value|
+|---|---|
+|Message|The message of my post|
+|Files|`attachment.txt` (that is the actual file)|
+|Files|`attachment2.txt` (that is the actual file)|
+|...||
+
+Sample response:
+```json
+{
+  "id": "1cc9773f-8d9a-4bfd-83ca-2099dc787a39"
+}
+```
+
+## Get Post By Id
+
+|||
+|---|---|
+|Description|Get an existing Post from the DataBase|
+|Type|GET|
+|URL structure|`http://localhost:5000/api/Post?Id=1cc9773f-8d9a-4bfd-83ca-2099dc787a39`|
+|Authentication|None|
+|Body|None|
+|Returns|JSON; The result Post object|
+|||
+
+Sample response:
+```json
+{
+  "postId": "1cc9773f-8d9a-4bfd-83ca-2099dc787a39",
+  "creatorFirstName": "Test",
+  "creatorLastName": "Test",
+  "creatorUsername": "test",
+  "message": "A sample post",
+  "timeCreated": "2021-02-02T18:29:31.942772",
+  "comments": [],
+  "fileUrls": []
+}
+```
+
+## Update Post By Id
+
+|||
+|---|---|
+|Description|Update the values of an existing post|
+|Type|PUT|
+|URL structure|`http://localhost:5000/api/Post?UserId=27e203bd-5312-4831-9334-cd3c20e5d672`|
+|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Body|Multipart Form|
+|Returns|JSON; The result Post object, only with the Post Id|
+|||
+
+**Note:** When editing a post's files, they all get replaced, you cannot just add new files. After post is edited, it's "timeCreated" get's updated.
+
+Sample body:
+|Name|Value|
+|---|---|
+|PostId|1cc9773f-8d9a-4bfd-83ca-2099dc787a39|
+|NewMessage|The new message of the post|
+|Files|`attachment3.txt` (that is the actual file)|
+|Files|`attachment4.txt` (that is the actual file)|
+|...|
+
+Sample response:
+```json
+{
+  "id": "1cc9773f-8d9a-4bfd-83ca-2099dc787a39"
+}
+```
+
+## Delete Post By Id
+
+|||
+|---|---|
+|Description|Remove an existing Post from the DataBase|
+|Type|DELETE|
+|URL structure|`http://localhost:5000/api/Post?Id=1cc9773f-8d9a-4bfd-83ca-2099dc787a39`|
+|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Body|None|
+|Returns|None|
+|||
