@@ -11,7 +11,7 @@ Contents:
   - [Create Role](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#create-role)
   - [Get Role By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#get-role-by-id)
   - [Update Role By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#update-role-by-id)
-  - [Delete Role By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/_edit#delete-role-by-id)
+  - [Delete Role By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#delete-role-by-id)
 
 ***
 
