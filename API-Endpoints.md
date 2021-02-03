@@ -12,6 +12,9 @@ Contents:
   - [Get Role By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#get-role-by-id)
   - [Update Role By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#update-role-by-id)
   - [Delete Role By Id](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#delete-role-by-id)
+- [/api/Feed](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#apifeed)
+  - [/GetPosts](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#getposts)
+  - [/GetUserPosts](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints/API-Endpoints#getuserposts)
 
 ***
 
@@ -348,3 +351,83 @@ Sample body:
 |Body|None|
 |Returns|Nothing|
 |||
+
+***
+
+# /api/Feed
+
+## /GetPosts
+
+|||
+|---|---|
+|Description|Get a certain amount of the latest posts of a User's friends|
+|Type|POST|
+|URL structure|`http://localhost:5000/api/Feed/GetPosts?UserId=27e203bd-5312-4831-9334-cd3c20e5d672`|
+|Authentication|JWT, [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Body|JSON|
+|Returns|JSON; An array with the selected posts|
+|||
+
+Sample body:
+```json
+{
+  "pageNumber": 1,
+  "firstPageTimeIssued": "2022-01-30T18:43:01.082Z",
+  "pageSize": 5
+}
+```
+Sample response:
+```json
+{
+  "posts": [
+    {
+      "postId": "850d0655-72cb-4477-b69b-35e8645db266",
+      "creatorFirstName": "test",
+      "creatorLastName": "Test",
+      "creatorUsername": "Test",
+      "message": "A sample post",
+      "timeCreated": "2021-02-03T10:52:38.271647",
+      "comments": [],
+      "fileUrls": []
+    }
+  ]
+}
+```
+
+## /GetUserPosts
+
+|||
+|---|---|
+|Description|Get a certain amount of the latest posts from a User|
+|Type|POST|
+|URL structure|`http://localhost:5000/api/GetUserPosts?UserName=test`|
+|Authentication|None|
+|Body|JSON|
+|Returns|JSON; An array with the selected posts|
+|||
+
+Sample body:
+```json
+{
+  "pageNumber": 1,
+  "firstPageTimeIssued": "2022-01-30T18:43:01.082Z",
+  "pageSize": 5
+}
+```
+Sample response:
+```json
+{
+  "posts": [
+    {
+      "postId": "850d0655-72cb-4477-b69b-35e8645db266",
+      "creatorFirstName": "test",
+      "creatorLastName": "Test",
+      "creatorUsername": "Test",
+      "message": "A sample post",
+      "timeCreated": "2021-02-03T10:52:38.271647",
+      "comments": [],
+      "fileUrls": []
+    }
+  ]
+}
+```
