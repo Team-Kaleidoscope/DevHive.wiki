@@ -1,6 +1,6 @@
 Certain actions with the API require User authentication. In DevHive, all authentication is done with [JSON Web Tokens](https://en.wikipedia.org/wiki/JSON_Web_Token). 
 
-The JWTs are sent as [Bearer Tokens](https://www.oauth.com/oauth2-servers/differences-between-oauth-1-2/bearer-tokens/).
+The JWTs must be sent as [Bearer Token](https://www.oauth.com/oauth2-servers/differences-between-oauth-1-2/bearer-tokens/).
 
 ## Structure of tokens
 
