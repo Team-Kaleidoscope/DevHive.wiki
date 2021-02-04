@@ -1,14 +1,13 @@
 DevHive has a lot of files and it can be hard to really see the whole structure of everything from a first glance. In this document, all of the important/notable files and folders are represented in a tree structure.
 
-Contents:
-- [Front-end (Angular)](https://github.com/Team-Kaleidoscope/DevHive/wiki/File-Structure#front-end-angular)
-- [Common](https://github.com/Team-Kaleidoscope/DevHive/wiki/File-Structure#common)
-- [Data](https://github.com/Team-Kaleidoscope/DevHive/wiki/File-Structure#data)
-- [Service](https://github.com/Team-Kaleidoscope/DevHive/wiki/File-Structure#service)
-- [Tests](https://github.com/Team-Kaleidoscope/DevHive/wiki/File-Structure#tests)
-- [Web](https://github.com/Team-Kaleidoscope/DevHive/wiki/File-Structure#web)
-- [Full Overview](https://github.com/Team-Kaleidoscope/DevHive/wiki/File-Structure#full-overview)
-
+### Contents:
+- [Front-end (Angular)](#front-end-angular)
+- [Common](#common)
+- [Data](#data)
+- [Service](#service)
+- [Tests](#tests)
+- [Web](#web)
+- [Full Overview](#full-overview)
 
 # Front-end (Angular)
 
