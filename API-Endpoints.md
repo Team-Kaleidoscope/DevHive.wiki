@@ -148,7 +148,7 @@ Sample response:
 |Description|Update the profile picture of the given User|
 |Type|PUT|
 |URL structure|`http://localhost:5000/api/User/ProfilePicture?UserId=27e203bd-5312-4831-9334-cd3c20e5d672`|
-|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|Multipart Form|
 |Returns|JSON; The link to the uploaded profile picture|
 |||
@@ -172,7 +172,7 @@ Sample response:
 |Description|Get a user via his Id|
 |Type|GET|
 |URL structure|`http://localhost:5000/api/User?Id=27e203bd-5312-4831-9334-cd3c20e5d672`|
-|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|None|
 |Returns|JSON; The object of the user|
 |||
@@ -217,7 +217,7 @@ Sample response:
 |Description|Modify the values in an existing user (account)|
 |Type|PUT|
 |URL structure|`http://localhost:5000/api/User?Id=27e203bd-5312-4831-9334-cd3c20e5d672`|
-|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|JSON|
 |Returns|JSON; The updated user object|
 |||
@@ -290,7 +290,7 @@ Sample response:
 |Description|Delete an existing user from the database `WARNING: THIS IS IRREVERSIBLE`|
 |Type|DELETE|
 |URL structure|`http://localhost:5000/api/User?Id=27e203bd-5312-4831-9334-cd3c20e5d672`|
-|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|None|
 |Returns|Nothing|
 |||
@@ -306,7 +306,7 @@ Sample response:
 |Description|Add a new Role to the DataBase|
 |Type|POST|
 |URL structure|`http://localhost:5000/api/Role`|
-|Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|JSON|
 |Returns|JSON; The result role object, only with the role Id|
 |||
@@ -331,7 +331,7 @@ Sample response:
 |Description|Get an existing Role via it's Id|
 |Type|GET|
 |URL structure|`http://localhost:5000/api/Role?Id=1cc9773f-8d9a-4bfd-83ca-2099dc787a39`|
-|Authentication|JWT, [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|None|
 |Returns|JSON; The role object, only with it's name|
 |||
@@ -350,7 +350,7 @@ Sample response:
 |Description|Modify the values (name) of an existing role|
 |Type|PUT|
 |URL structure|`http://localhost:5000/api/Role?Id=1cc9773f-8d9a-4bfd-83ca-2099dc787a39`|
-|Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|JSON|
 |Returns|Nothing|
 |||
@@ -369,7 +369,7 @@ Sample body:
 |Description|Remove an existing Role from the DataBase|
 |Type|POST|
 |URL structure|`http://localhost:5000/api/Role?Id=1cc9773f-8d9a-4bfd-83ca-2099dc787a39`|
-|Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|None|
 |Returns|Nothing|
 |||
@@ -385,7 +385,7 @@ Sample body:
 |Description|Get a certain amount of the latest posts of a User's friends|
 |Type|POST|
 |URL structure|`http://localhost:5000/api/Feed/GetPosts?UserId=27e203bd-5312-4831-9334-cd3c20e5d672`|
-|Authentication|JWT, [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|JSON|
 |Returns|JSON; An array with the selected posts|
 |||
@@ -465,7 +465,7 @@ Sample response:
 |Description|Add a new Post to the DataBase|
 |Type|POST|
 |URL structure|`http://localhost:5000/api/Post?UserId=27e203bd-5312-4831-9334-cd3c20e5d672`|
-|Authentication|JWT, [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|Multipart Form|
 |Returns|JSON; The result Post object, only with the Post Id|
 |||
@@ -518,7 +518,7 @@ Sample response:
 |Description|Update the values of an existing post|
 |Type|PUT|
 |URL structure|`http://localhost:5000/api/Post?UserId=27e203bd-5312-4831-9334-cd3c20e5d672`|
-|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|Multipart Form|
 |Returns|JSON; The result Post object, only with the Post Id|
 |||
@@ -548,7 +548,7 @@ Sample response:
 |Description|Remove an existing Post from the DataBase|
 |Type|DELETE|
 |URL structure|`http://localhost:5000/api/Post?Id=1cc9773f-8d9a-4bfd-83ca-2099dc787a39`|
-|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|None|
 |Returns|None|
 |||
@@ -564,7 +564,7 @@ Sample response:
 |Description|Add a new Comment to an existing Post|
 |Type|POST|
 |URL structure|`http://localhost:5000/api/Comment?UserId=27e203bd-5312-4831-9334-cd3c20e5d672`|
-|Authentication|JWT, [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|JSON|
 |Returns|JSON; The result Comment object, only with the Comment Id|
 |||
@@ -615,7 +615,7 @@ Sample response:
 |Description|Update the values of an existing comment|
 |Type|PUT|
 |URL structure|`http://localhost:5000/api/Comment?UserId=27e203bd-5312-4831-9334-cd3c20e5d672`|
-|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|JSON|
 |Returns|JSON; The result Comment object, only with the Comment Id|
 |||
@@ -642,7 +642,7 @@ Sample response:
 |Description|Remove an existing Comment from the DataBase|
 |Type|DELETE|
 |URL structure|`http://localhost:5000/api/Comment?Id=086d1a23-c977-4cdc-9bdf-dc81992b3a12`|
-|Authentication|JWT, [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 2](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|None|
 |Returns|None|
 |||
@@ -658,7 +658,7 @@ Sample response:
 |Description|Get all available Languages from the DataBase|
 |Type|GET|
 |URL structure|`http://localhost:5000/api/Language/GetLanguages`|
-|Authentication|JWT, [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|None|
 |Returns|JSON; The result Language array object|
 |||
@@ -688,7 +688,7 @@ Sample response:
 |Description|Add a new Language in the DataBase|
 |Type|POST|
 |URL structure|`http://localhost:5000/api/Comment`|
-|Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|JSON|
 |Returns|JSON; The result Comment object, only with the Comment Id|
 |||
@@ -733,7 +733,7 @@ Sample response:
 |Description|Update the values of an existing Language|
 |Type|PUT|
 |URL structure|`http://localhost:5000/api/Language?Id=27e203bd-5312-4831-9334-cd3c20e5d672`|
-|Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|JSON|
 |Returns|None|
 |||
@@ -752,7 +752,7 @@ Sample body:
 |Description|Remove an existing Language from the DataBase|
 |Type|DELETE|
 |URL structure|`http://localhost:5000/api/Language?Id=086d1a23-c977-4cdc-9bdf-dc81992b3a12`|
-|Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|None|
 |Returns|None|
 |||
@@ -768,7 +768,7 @@ Sample body:
 |Description|Get all available Technologies from the DataBase|
 |Type|GET|
 |URL structure|`http://localhost:5000/api/Language/GetTechnologies`|
-|Authentication|JWT, [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 1](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|None|
 |Returns|JSON; The result Technology array object|
 |||
@@ -794,7 +794,7 @@ Sample response:
 |Description|Add a new Technology in the DataBase|
 |Type|POST|
 |URL structure|`http://localhost:5000/api/Technology`|
-|Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|JSON|
 |Returns|JSON; The result Technology object, only with the Technology Id|
 |||
@@ -839,7 +839,7 @@ Sample response:
 |Description|Update the values of an existing Technology|
 |Type|PUT|
 |URL structure|`http://localhost:5000/api/Technology?Id=27e203bd-5312-4831-9334-cd3c20e5d672`|
-|Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|JSON|
 |Returns|None|
 |||
@@ -858,7 +858,7 @@ Sample body:
 |Description|Remove an existing Technology from the DataBase|
 |Type|DELETE|
 |URL structure|`http://localhost:5000/api/Technology?Id=086d1a23-c977-4cdc-9bdf-dc81992b3a12`|
-|Authentication|JWT, [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
+|Authentication|Bearer Token (JWT), [Authorization Type 3](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication#token-validation)|
 |Body|None|
 |Returns|None|
 |||
