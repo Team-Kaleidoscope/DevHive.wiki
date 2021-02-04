@@ -1,6 +1,6 @@
 [Home Page](https://github.com/Team-Kaleidoscope/DevHive/wiki)
 
-**Generally the project**:
+**Generally in the project**:
 
 **Front-End**:
 
