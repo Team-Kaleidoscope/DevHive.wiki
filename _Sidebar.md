@@ -1,4 +1,5 @@
-[Home Page](https://github.com/Team-Kaleidoscope/DevHive/wiki)
+[Home Page](https://github.com/Team-Kaleidoscope/DevHive/wiki) | [Privacy Policy](https://github.com/Team-Kaleidoscope/DevHive/wiki/Privacy-Policy)
+
 
 **Generally in the project**:
 - [File Structure](https://github.com/Team-Kaleidoscope/DevHive/wiki/File-Structure)
