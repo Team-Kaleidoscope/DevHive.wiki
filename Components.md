@@ -5,11 +5,11 @@ The Angular DevHive front-end contains a lot of components. We can separate them
 - [`comment-page`](#comment-page)
 - [`feed`](#feed)
 - [`login`](#login)
-- `register`
-- `not-found`
-- `profile`
-- `profile-settings`
-- `admin-panel-page`
+- [`register`](#register)
+- [`not-found`](#not-found)
+- [`profile`](#profile)
+- [`profile-settings`](#profile-settings)
+- [`admin-panel-page`](#admin-panel-page)
 
 Elements - components, that are added inside an existing page
 - `post`
@@ -85,7 +85,7 @@ The feed fetches the user info, showing it on the left side bar, or showing just
 This page is used for logging into your account. It also has a button redirect to the register page and has an error bar that shows up when you've entered bad credentials.
 
 It's routed to `login`, meaning you access it from `http://localhost:4200/login`
-- It can be access by anyone and everyone
+- It can be accessed by anyone and everyone
 
 The login page [sends a request](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints#login) to the API, and if it returns a successful result, the result [token](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication) is stored in session storage and you get redirected to the feed.
 - You can log in another account, while already logged in. The session storage token just gets overwritten.
@@ -94,6 +94,85 @@ The login page [sends a request](https://github.com/Team-Kaleidoscope/DevHive/wi
 <details>
 <summary><i>Screenshots</i></summary>
 
-![](https://github.com/Team-Kaleidoscope/DevHive/blob/dev/screenshots/.png)
+![](https://github.com/Team-Kaleidoscope/DevHive/blob/dev/screenshots/login.png)
+
+</details>
+
+## register
+
+This page is used for registering a new account. It also has a button to redirect to the login page and has an error bar that shows up when you've entered bad values.
+
+It's routed to `register`, meaning you access it from `http://localhost:4200/register`
+- It can be accessed by anyone and everyone
+
+The register page [sends a request](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints#register) to the API, and if it returns a successful result, the result [token](https://github.com/Team-Kaleidoscope/DevHive/wiki/Authentication) is stored in session storage and you get redirected to the feed.
+- You can register another account, while already logged in. The session storage token just gets overwritten.
+- On unsuccessful register, you get shown an error bar and don't get redirected
+
+<details>
+<summary><i>Screenshots</i></summary>
+
+![](https://github.com/Team-Kaleidoscope/DevHive/blob/dev/screenshots/register.png)
+
+</details>
+
+## not-found
+
+The "not-found" page is a static page that is shown when trying to access a nonexistent link, or by being redirect to it's page.
+
+This component has two routings: `not-found` and `**`, meaning you access it from `http://localhost:4200/not-found` or from any invalid link
+- Some page components redirect you to this page, if they couldn't load something from API
+
+## profile
+
+This page is used for showing a profile's info and/or action buttons. 
+
+It's routed to `profile/:username`, meaning you access it from `http://localhost:4200/profile/test`
+- It can be access by anyone and everyone
+- If a given profile doesn't exist (the username in the link is invalid), the user gets redirected to the `not-found` page
+
+The profile page [sends a request](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints#getuser) to the API, and if it returns a successful result, the result user is shown.
+- You can log in another account, while already logged in. The session storage token just gets overwritten.
+- On unsuccessful login, you get shown an error bar and don't get redirected
+- If you are on the profile page of the logged in user, you're gonna get access to
+
+<details>
+<summary><i>Screenshots</i></summary>
+
+![](https://github.com/Team-Kaleidoscope/DevHive/blob/dev/screenshots/your-profile-page.png)
+![](https://github.com/Team-Kaleidoscope/DevHive/blob/dev/screenshots/another-user-logged-in.png)
+
+</details>
+
+## profile-settings
+
+This page is used for showing a profile's settings and for doing changes to the profile. 
+
+It's routed to `profile/:username/settings`, meaning you access it from `http://localhost:4200/profile/test/settings`
+- It can only be accessed if the logged-in user and the username in the link match
+
+When you've made your profile modifications, it [sends a request](https://github.com/Team-Kaleidoscope/DevHive/wiki/API-Endpoints#update-user-by-id) to the API. If it returns a successful result, in some cases the page reloads (to show you the new values for your profile), but usually it just shows you the success bar.
+
+<details>
+<summary><i>Screenshots</i></summary>
+
+![](https://github.com/Team-Kaleidoscope/DevHive/blob/dev/screenshots/your-settings-page.png)
+![](https://github.com/Team-Kaleidoscope/DevHive/blob/dev/screenshots/edit.png)
+
+</details>
+
+## profile-settings
+
+This page is used for showing the admin DevHive settings and for doing changes to the whole database.
+
+It's routed to `admin-panel`, meaning you access it from `http://localhost:4200/admin-panel`
+- It can only be accessed if the logged-in user is an admin
+
+Here you can mainly edit technologies and languages: you can add, update and delete them. You can also delete posts, users and comments.
+
+<details>
+<summary><i>Screenshots</i></summary>
+
+![](https://github.com/Team-Kaleidoscope/DevHive/blob/dev/screenshots/admin-panel.png)
 
 </details>
